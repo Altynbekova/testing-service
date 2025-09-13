@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html layout:decorate="~{layout}" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <title>Tests</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <ul>
+        <li th:each="t : ${tests}">
+            <a th:href="@{|/tests/${t.id}|}" th:text="${t.title}">Test Title</a>
+            <!--        <a th:text="${t.title}" th:href="@{/tests/(id=${t.id})}">Test Title</a>-->
+        </li>
+    </ul>
+</main>
+</body>
+</html>

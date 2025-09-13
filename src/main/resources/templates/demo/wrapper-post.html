@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wrapper Post Form</title>
+</head>
+<body>
+<!--<form action="/demo" method="post" th:object="${testDto}">-->
+<form action="/demo" method="post" th:object="${answersDto}">
+    <h2 th:text="${test.title}">Test title</h2>
+
+    <section>
+        <div th:each="question : ${test.questions}">
+            <p th:text="${question.text}">Question</p>
+            <div th:each="answer : ${question.answers}">
+                <label>
+                    <!--<input type="radio" th:field="*{contents[__${contentStat.index}__].text}" th:value="${content.text}">-->
+                    <input th:field="*{ids[__${questionStat.index}__]}" th:value="${answer.id}" type="radio">
+                    <span th:text="${answer.text}">Option</span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <!--<section>
+        <div th:each="questionDto : ${testDto.questions}">
+            <p th:text="${questionDto.text}">Question</p>
+            <div th:each="answer : ${test.questions[__${questionDtoStat.index}__].answers}">
+                <label>
+                    &lt;!&ndash;            <input type="radio" th:field="*{contents[__${contentStat.index}__].text}" th:value="${content.text}">&ndash;&gt;
+                    <input th:field="*{questions[__${questionDtoStat.index}__].answer.id}" th:value="${answer.id}"
+                           type="radio">
+                    <span th:text="${answer.text}">Option</span>
+                </label>
+            </div>
+        </div>
+    </section>-->
+    <input type="submit" value="Submit">
+</form>
+</body>
+</html>

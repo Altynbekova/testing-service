@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html layout:decorate="~{layout}" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <title>Tests</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <form method="post" action="/tests" th:object="${answersDto}">
+        <h1 th:text="${test.title}">Test Title</h1>
+
+        <div th:each="q : ${test.questions}">
+            <p th:text="${q.text}">Question text</p>
+            <ul>
+                <li th:each="a : ${q.answers}">
+                    <label>
+                        <!--<input type="radio" th:value="${a.id}" th:field="*{questions[__${qStat.index}__].answers[__${aStat.index}__]}" th:id="${a.id}">-->
+                        <input th:field="*{ids[__${qStat.index}__]}" th:value="${a.id}" type="radio">
+                        <span th:text="${a.text}">Option i</span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+
+        <input type="submit" value="Finish">
+    </form>
+</main>
+</body>
+</html>
